@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Custom Mona Sans font faces */
+@font-face {
+  font-family: "MonaSansRegular";
+  src: url("../public/Mona-Sans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MonaSansMediumNarrow";
+  src: url("../public/Mona-Sans-MediumNarrow.ttf") format("truetype");
+  font-weight: 500;
+  font-stretch: condensed;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MonaSansBoldNarrow";
+  src: url("../public/Mona-Sans-BoldNarrow.ttf") format("truetype");
+  font-weight: 700;
+  font-stretch: condensed;
+  font-style: normal;
+}
+
+/* Apply as default font */
+body {
+  font-family: "MonaSansRegular";
+}
+/* Hide scrollbar globally */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
