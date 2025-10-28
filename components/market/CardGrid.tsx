@@ -1,7 +1,5 @@
-
 "use client";
 
-import React from "react";
 import Card from "./Card"; // adjust path if needed
 
 export default function CardGrid() {
@@ -54,7 +52,7 @@ export default function CardGrid() {
       frequency: "weekly",
       logoSrc: "./7630510.png",
     },
-     {
+    {
       title: "Which team wins the Championship?",
       imageSrc:
         "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
@@ -66,7 +64,7 @@ export default function CardGrid() {
       frequency: "weekly",
       logoSrc: "./7630510.png",
     },
-     {
+    {
       title: "Which team wins the Championship?",
       imageSrc:
         "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
