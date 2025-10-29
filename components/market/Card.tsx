@@ -1,5 +1,5 @@
 "use client";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { FiMoreHorizontal, FiShare2, FiBookmark } from "react-icons/fi";
 import {
   Chart as ChartJS,
@@ -15,7 +15,6 @@ import {
 } from "chart.js";
 import { Line } from "react-chartjs-2";
 
-// register required chart.js modules
 ChartJS.register(
   LineElement,
   PointElement,
@@ -56,13 +55,10 @@ function generateSeries(
   const arr: number[] = [];
   let current = baseline + (Math.random() - 0.5) * volatility;
   for (let i = 0; i < length; i++) {
-    // small random walk
     current = current + (Math.random() - 0.5) * volatility * 0.6;
-    // occasional spike
     if (Math.random() < spikes / length) {
       current += (Math.random() - 0.5) * volatility * 8;
     }
-    // keep within 0..100
     current = Math.max(0, Math.min(100, current));
     arr.push(Number(current.toFixed(2)));
   }
@@ -86,26 +82,23 @@ export default function PolyMarketFeedCard({
   onVote,
   className = "",
 }: PolyMarketFeedCardProps) {
-  // Generate labels (times) and three random series
-  const chart = useMemo(() => {
+  // Chart data will be created client-side after mount (no Math.random during render)
+  const [chartData, setChartData] = useState<any | null>(null);
+
+  useEffect(() => {
     const points = 40;
-    const labels = Array.from({ length: points }).map((_, i) => {
-      // simple relative time labels e.g. "4:46pm" not required to be real time
-      return `${i - points + 1}`;
-    });
-    const green = generateSeries(points, 20, 5, 3).map(
-      (v) => v + 60 * Math.random() * 0.01
-    ); // slight lift
+    const labels = Array.from({ length: points }).map((_, i) => `${i - points + 1}`);
+    const green = generateSeries(points, 20, 5, 3).map((v) => v + 60 * Math.random() * 0.01);
     const black = generateSeries(points, 40, 6, 3);
     const blue = generateSeries(points, 55, 7, 3);
 
-    return {
+    setChartData({
       labels,
       datasets: [
         {
           label: "Green",
           data: green,
-          borderColor: "#10b981", // emerald
+          borderColor: "#10b981",
           backgroundColor: "rgba(16,185,129,0.06)",
           tension: 0.28,
           borderWidth: 2,
@@ -115,7 +108,7 @@ export default function PolyMarketFeedCard({
         {
           label: "Black",
           data: black,
-          borderColor: "#111827", // near black
+          borderColor: "#111827",
           backgroundColor: "rgba(17,24,39,0.06)",
           tension: 0.28,
           borderWidth: 2,
@@ -125,7 +118,7 @@ export default function PolyMarketFeedCard({
         {
           label: "Blue",
           data: blue,
-          borderColor: "#2563eb", // blue-600
+          borderColor: "#2563eb",
           backgroundColor: "rgba(37,99,235,0.06)",
           tension: 0.28,
           borderWidth: 2,
@@ -133,7 +126,7 @@ export default function PolyMarketFeedCard({
           fill: false,
         },
       ],
-    };
+    });
   }, []);
 
   const options = useMemo(
@@ -141,24 +134,14 @@ export default function PolyMarketFeedCard({
       animation: false,
       maintainAspectRatio: false,
       elements: {
-        line: {
-          borderJoinStyle: "round",
-        },
+        line: { borderJoinStyle: "round" },
       },
       scales: {
-        x: {
-          display: false,
-        },
-        y: {
-          display: false,
-          min: 0,
-          max: 100,
-        },
+        x: { display: false },
+        y: { display: false, min: 0, max: 100 },
       },
       plugins: {
-        legend: {
-          display: false,
-        },
+        legend: { display: false },
         tooltip: {
           enabled: true,
           callbacks: {
@@ -178,7 +161,7 @@ export default function PolyMarketFeedCard({
     <article
       className={`max-w-[46rem] w-full bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 ${className}`}
     >
-      {/* Header: user info */}
+      {/* Header */}
       <div className="flex items-center justify-between p-4">
         <div className="flex items-center gap-3">
           <img
@@ -198,30 +181,34 @@ export default function PolyMarketFeedCard({
         <FiMoreHorizontal className="text-gray-500 text-lg cursor-pointer hover:text-gray-700" />
       </div>
 
-      {/* Body content */}
+      {/* Body */}
       <div className="px-4 pb-2 flex ">
         <h3 className="text-base font-semibold text-gray-900 leading-tight">
           News{" "}
           <span className="text-sm text-gray-400 font-normal">
-            President Donald Trump is traveling to South Korea for the final
-            stop of his Asia trip, where trade talks and North Korean missile
-            tests are expected to dominate discussions, Reuters reports.
+            President Donald Trump is traveling to South Korea for the final stop...
           </span>
         </h3>
       </div>
 
-      {/* Chart area: Chart.js (randomly generated series) */}
+      {/* Chart area */}
       <div className="w-full h-64 bg-gray-50 overflow-hidden relative">
-        {/* chart canvas */}
         <div className="absolute inset-0 p-3">
           <div className="w-full h-full bg-white rounded-lg overflow-hidden shadow-inner">
             <div className="w-full h-full">
-              <Line data={chart} options={options as any} />
+              {/* Show a simple placeholder while chartData is being created client-side */}
+              {chartData ? (
+                <Line data={chartData} options={options as any} />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-gray-400">
+                  Loading chart...
+                </div>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Top-left mini legend (styled like screenshot) */}
+        {/* Mini-legend (static labels are fine) */}
         <div className="absolute top-3 left-4 flex flex-col gap-2 text-sm">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
@@ -239,7 +226,6 @@ export default function PolyMarketFeedCard({
             <span className="ml-2 font-semibold text-gray-900">98%</span>
           </div>
         </div>
-
       </div>
 
       {/* Prediction section */}
@@ -269,24 +255,23 @@ export default function PolyMarketFeedCard({
           );
         })}
 
-        {/* Vote buttons */}
         <div className="mt-3 flex gap-2">
           <button
             onClick={() => onVote?.(0, "yes")}
             className="flex-1 py-2 text-sm rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition"
           >
-             Yes
+            Yes
           </button>
           <button
             onClick={() => onVote?.(1, "no")}
             className="flex-1 py-2 text-sm rounded-lg bg-gray-100 border border-gray-300 text-gray-700 hover:bg-red-500 hover:text-white hover:border-red-500 transition"
           >
-             No
+            No
           </button>
         </div>
       </div>
 
-      {/* Footer (engagement bar) */}
+      {/* Footer */}
       <div className="flex justify-between items-center px-4 py-3 border-t text-sm text-gray-500">
         <div className="flex items-center gap-2">
           <span>💰 {volume}</span>

@@ -84,7 +84,6 @@ export default function CardGrid() {
         <Card
           key={index}
           title={item.title}
-          imageSrc={item.imageSrc}
           candidates={item.candidates}
           volume={item.volume}
           frequency={item.frequency}
