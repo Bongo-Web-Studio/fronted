@@ -17,7 +17,7 @@ export default function HeroDesign() {
       </div>
 
       {/* Main Content Grid */}
-      <div className="flex flex-col lg:flex-row border-t border-green-600 h-auto lg:h-[109vh]">
+      <div className="flex flex-col lg:flex-row border-t border-green-600 h-auto lg:h-[100vh]">
         {/* Left Side — Video */}
         <div className="border-b lg:border-b-0 lg:border-r border-green-600 w-full lg:w-[43.6%] flex justify-center items-center overflow-hidden">
           <HeroVideo />

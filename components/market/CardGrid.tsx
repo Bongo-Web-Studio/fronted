@@ -5,12 +5,12 @@ import Card from "./Card"; // adjust path if needed
 export default function CardGrid() {
   const dummy = [
     {
-      title: "Will AI replace coders by 2030?",
+      title: "New York City Mayoral Election",
       imageSrc:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_the_Borough_of_Manhattan.svg/250px-Flag_of_the_Borough_of_Manhattan.svg.png",
       candidates: [
-        { name: "Yes", percent: 31 },
-        { name: "No", percent: 69 },
+        { name: "Zohran Mamdani", percent: 89 },
+        { name: "Andrew Cuomo", percent: 11 },
       ],
       volume: "$450k Vol.",
       frequency: "monthly",
@@ -79,7 +79,7 @@ export default function CardGrid() {
   ];
 
   return (
-    <div className="flex flex-wrap  mt-4">
+    <div className="flex flex-col gap-5">
       {dummy.map((item, index) => (
         <Card
           key={index}

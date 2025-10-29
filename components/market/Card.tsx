@@ -1,124 +1,304 @@
-import React from "react";
-import { FiBookmark } from "react-icons/fi";
+"use client";
+import React, { useMemo } from "react";
+import { FiMoreHorizontal, FiShare2, FiBookmark } from "react-icons/fi";
+import {
+  Chart as ChartJS,
+  LineElement,
+  PointElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Filler,
+  Legend,
+  TimeScale,
+  TooltipItem,
+} from "chart.js";
+import { Line } from "react-chartjs-2";
 
+// register required chart.js modules
+ChartJS.register(
+  LineElement,
+  PointElement,
+  CategoryScale,
+  LinearScale,
+  TimeScale,
+  Tooltip,
+  Filler,
+  Legend
+);
 
 interface Candidate {
   name: string;
   percent: number | string;
 }
 
-interface CardProps {
+interface PolyMarketFeedCardProps {
+  username?: string;
+  handle?: string;
+  timeAgo?: string;
   title?: string;
-  imageSrc?: string;
+  subtitle?: string;
+  graphImgPath?: string;
   candidates?: Candidate[];
   volume?: string;
   frequency?: string;
   logoSrc?: string;
-  onSave?: () => void;
+  onVote?: (index: number, vote: "yes" | "no") => void;
   className?: string;
 }
 
-export default function Card({
-  title = "New York City Mayoral Election",
-  imageSrc =
-    "https://polymarket.com/_next/image?url=https%3A%2F%2Fpolymarket-upload.s3.us-east-2.amazonaws.com%2Fnew-york-city-mayoral-election-al8KR4km2AQB.png&w=256&q=100",
+function generateSeries(
+  length: number,
+  baseline = 40,
+  volatility = 6,
+  spikes = 2
+) {
+  const arr: number[] = [];
+  let current = baseline + (Math.random() - 0.5) * volatility;
+  for (let i = 0; i < length; i++) {
+    // small random walk
+    current = current + (Math.random() - 0.5) * volatility * 0.6;
+    // occasional spike
+    if (Math.random() < spikes / length) {
+      current += (Math.random() - 0.5) * volatility * 8;
+    }
+    // keep within 0..100
+    current = Math.max(0, Math.min(100, current));
+    arr.push(Number(current.toFixed(2)));
+  }
+  return arr;
+}
+
+export default function PolyMarketFeedCard({
+  username = "Polymarket",
+  handle = "@polymarket",
+  timeAgo = "2h ago",
+  title = "Will Zohran Mamdani become Mayor of New York?",
+  subtitle = "Predict the outcome before Nov 4, 2026. Trade yes or no and earn rewards.",
+  graphImgPath = "/graphs/kalshi-screenshot.png",
   candidates = [
     { name: "Zohran Mamdani", percent: 88 },
     { name: "Andrew Cuomo", percent: 12 },
   ],
-  volume = "$6m Vol.",
-  frequency = "weekly",
-  logoSrc = "./7630510.png",
-  onSave,
+  volume = "$6M Vol.",
+  frequency = "Weekly",
+  logoSrc = "/7630510.png",
+  onVote,
   className = "",
-}: CardProps) {
+}: PolyMarketFeedCardProps) {
+  // Generate labels (times) and three random series
+  const chart = useMemo(() => {
+    const points = 40;
+    const labels = Array.from({ length: points }).map((_, i) => {
+      // simple relative time labels e.g. "4:46pm" not required to be real time
+      return `${i - points + 1}`;
+    });
+    const green = generateSeries(points, 20, 5, 3).map(
+      (v) => v + 60 * Math.random() * 0.01
+    ); // slight lift
+    const black = generateSeries(points, 40, 6, 3);
+    const blue = generateSeries(points, 55, 7, 3);
+
+    return {
+      labels,
+      datasets: [
+        {
+          label: "Green",
+          data: green,
+          borderColor: "#10b981", // emerald
+          backgroundColor: "rgba(16,185,129,0.06)",
+          tension: 0.28,
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "Black",
+          data: black,
+          borderColor: "#111827", // near black
+          backgroundColor: "rgba(17,24,39,0.06)",
+          tension: 0.28,
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "Blue",
+          data: blue,
+          borderColor: "#2563eb", // blue-600
+          backgroundColor: "rgba(37,99,235,0.06)",
+          tension: 0.28,
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+        },
+      ],
+    };
+  }, []);
+
+  const options = useMemo(
+    () => ({
+      animation: false,
+      maintainAspectRatio: false,
+      elements: {
+        line: {
+          borderJoinStyle: "round",
+        },
+      },
+      scales: {
+        x: {
+          display: false,
+        },
+        y: {
+          display: false,
+          min: 0,
+          max: 100,
+        },
+      },
+      plugins: {
+        legend: {
+          display: false,
+        },
+        tooltip: {
+          enabled: true,
+          callbacks: {
+            label: function (context: TooltipItem<"line">) {
+              const label = context.dataset.label || "";
+              const value = context.formattedValue;
+              return `${label}: ${value}%`;
+            },
+          },
+        },
+      },
+    }),
+    []
+  );
+
   return (
     <article
-      className={`flex flex-col border border-[#E4EBE6] w-[33%] bg-white ${className}`}
-      aria-labelledby="card-title"
+      className={`max-w-[46rem] w-full bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 ${className}`}
     >
-      <header className="pt-7 pl-7 pr-7 flex flex-col">
-        <div className="flex items-start gap-3 w-full">
-          <figure
-            className="w-[22%] h-[11vh] rounded-md bg-green-500 flex items-center justify-center overflow-hidden"
-            aria-hidden={false}
-          >
-            <img
-              className="w-full h-full object-cover"
-              src={imageSrc}
-              alt={`${title} thumbnail`}
-              loading="lazy"
-            />
-          </figure>
-
-          <h3
-            id="card-title"
-            className="w-[90%] text-xl text-black font-semibold line-clamp-3 text-start mt-1"
-          >
-            {title}
-          </h3>
-        </div>
-
-        <section aria-labelledby="candidates-heading" className="mt-5">
-          <h4 id="candidates-heading" className="sr-only">
-            Candidates and support percentages
-          </h4>
-
-          <div className="flex flex-col justify-center items-center gap-4  mt-5 mb-5">
-            {Array.isArray(candidates) &&
-              candidates.map((c, i) => (
-                <div key={`${c.name}-${i}`} className="w-full flex justify-center items-center">
-                  <div className="text-lg w-[50%] overflow-hidden h-[6vh] line-clamp-1 flex justify-start items-center text-start">
-                    {c.name}
-                  </div>
-
-                  <div className="w-[50%] flex justify-center items-center h-[6vh] gap-1">
-                    <div
-                      className="text-xl font-semibold w-[5vw] h-full flex justify-center items-center overflow-hidden"
-                      aria-hidden={false}
-                    >
-                      {typeof c.percent === 'number' ? `${c.percent}%` : c.percent}
-                    </div>
-
-                    <div className="w-full flex text-white h-full gap-1" role="group" aria-label={`${c.name} votes`}>
-                      <div className="w-1/2 bg-green-500 flex justify-center items-center text-xl uppercase h-full" aria-hidden>
-                        yes
-                      </div>
-                      <div className="w-1/2 bg-red-500 flex justify-center items-center text-xl uppercase h-full" aria-hidden>
-                        no
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {/* Header: user info */}
+      <div className="flex items-center justify-between p-4">
+        <div className="flex items-center gap-3">
+          <img
+            src="https://kalshi.com/_next/image?url=https%3A%2F%2Fd1lvyva3zy5u58.cloudfront.net%2Fseries-images-webp%2FKXTRUMPMENTION.webp%3Fsize%3Dsm&w=384&q=80&dpl=dpl_GFFSUTM1kpKMLupa8BRQMgx3q2Mr"
+            alt="profile"
+            className="w-14 h-14 rounded-lg object-cover"
+          />
+          <div>
+            <h4 className="text-lg font-semibold text-gray-900">{title}</h4>
+            <p className="text-xs text-gray-500">
+              <span> {volume}</span>
+              <span>•</span>
+              <span>{frequency}</span>
+            </p>
           </div>
-        </section>
-      </header>
+        </div>
+        <FiMoreHorizontal className="text-gray-500 text-lg cursor-pointer hover:text-gray-700" />
+      </div>
 
-      <footer className="w-full border-t-2 border-[#E4EBE6] p-6">
-        <div className="bg-[#F2F5F3] rounded-lg w-full p-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <img className="w-10 h-10" src={logoSrc} alt="source logo" />
-            <div className="text-sm leading-tight">
-              <div className=" font-semibold">{volume}</div>
-              <time className="text-xs text-gray-600">{frequency}</time>
+      {/* Body content */}
+      <div className="px-4 pb-2 flex ">
+        <h3 className="text-base font-semibold text-gray-900 leading-tight">
+          News{" "}
+          <span className="text-sm text-gray-400 font-normal">
+            President Donald Trump is traveling to South Korea for the final
+            stop of his Asia trip, where trade talks and North Korean missile
+            tests are expected to dominate discussions, Reuters reports.
+          </span>
+        </h3>
+      </div>
+
+      {/* Chart area: Chart.js (randomly generated series) */}
+      <div className="w-full h-64 bg-gray-50 overflow-hidden relative">
+        {/* chart canvas */}
+        <div className="absolute inset-0 p-3">
+          <div className="w-full h-full bg-white rounded-lg overflow-hidden shadow-inner">
+            <div className="w-full h-full">
+              <Line data={chart} options={options as any} />
             </div>
           </div>
+        </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              type="button"
-              title="Save"
-              aria-label="save this market"
-              className="flex items-center gap-2"
-              onClick={onSave}
-            >
-              <FiBookmark aria-hidden />
-              <span className="sr-only">Save</span>
-            </button>
+        {/* Top-left mini legend (styled like screenshot) */}
+        <div className="absolute top-3 left-4 flex flex-col gap-2 text-sm">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+            <span className="text-gray-700">Putin</span>
+            <span className="ml-2 font-semibold text-gray-900">99%</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-black inline-block" />
+            <span className="text-gray-700">Nvidia</span>
+            <span className="ml-2 font-semibold text-gray-900">98%</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />
+            <span className="text-gray-700">Hottest</span>
+            <span className="ml-2 font-semibold text-gray-900">98%</span>
           </div>
         </div>
-      </footer>
+
+      </div>
+
+      {/* Prediction section */}
+      <div className="p-4">
+        {candidates.map((c, i) => {
+          const pct =
+            typeof c.percent === "number"
+              ? Math.max(0, Math.min(100, c.percent))
+              : c.percent;
+          const pctNumber = typeof pct === "number" ? pct : 0;
+
+          return (
+            <div key={i} className="mb-3">
+              <div className="flex justify-between text-sm font-medium text-gray-800">
+                <span>{c.name}</span>
+                <span>{typeof pct === "number" ? `${pct}%` : pct}</span>
+              </div>
+              <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden mt-1">
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${
+                    i % 2 === 0 ? "bg-blue-500" : "bg-red-500"
+                  }`}
+                  style={{ width: `${pctNumber}%` }}
+                />
+              </div>
+            </div>
+          );
+        })}
+
+        {/* Vote buttons */}
+        <div className="mt-3 flex gap-2">
+          <button
+            onClick={() => onVote?.(0, "yes")}
+            className="flex-1 py-2 text-sm rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition"
+          >
+             Yes
+          </button>
+          <button
+            onClick={() => onVote?.(1, "no")}
+            className="flex-1 py-2 text-sm rounded-lg bg-gray-100 border border-gray-300 text-gray-700 hover:bg-red-500 hover:text-white hover:border-red-500 transition"
+          >
+             No
+          </button>
+        </div>
+      </div>
+
+      {/* Footer (engagement bar) */}
+      <div className="flex justify-between items-center px-4 py-3 border-t text-sm text-gray-500">
+        <div className="flex items-center gap-2">
+          <span>💰 {volume}</span>
+          <span>•</span>
+          <span>{frequency}</span>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <FiShare2 className="cursor-pointer hover:text-gray-700" />
+          <FiBookmark className="cursor-pointer hover:text-gray-700" />
+        </div>
+      </div>
     </article>
   );
 }
