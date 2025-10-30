@@ -16,7 +16,7 @@ export default function NavbarShell({ children }: { children: ReactNode }) {
         {children}
 
         {/* Right Section */}
-        <div className="flex items-center justify-between h-full border border-[#1A7F37] w-[25%] bg-white">
+        <div className="flex items-center justify-between h-full border border-dashed border-gray-400 w-[25%] bg-[#F2F5F3] ">
           <Link
             href="/signin"
             className="uppercase tracking-widest text-sm font-medium font-sans flex h-full w-full justify-center items-center gap-2 hover:text-[#389051] transition-colors"

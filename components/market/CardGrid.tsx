@@ -75,11 +75,99 @@ export default function CardGrid() {
       volume: "$320k Vol.",
       frequency: "weekly",
       logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
+    },   {
+      title: "Which team wins the Championship?",
+      imageSrc:
+        "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=1200&q=80",
+      candidates: [
+        { name: "The Hawks", percent: 55 },
+        { name: "The Tigers", percent: 45 },
+      ],
+      volume: "$320k Vol.",
+      frequency: "weekly",
+      logoSrc: "./7630510.png",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-wrap gap-3">
       {dummy.map((item, index) => (
         <Card
           key={index}

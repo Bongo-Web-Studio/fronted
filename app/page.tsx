@@ -4,82 +4,42 @@ import Navbar from "@/components/navbar/Navbar";
 import HeroDesign from "@/components/market/HeroDesign";
 import TopSelection from "@/components/market/TopSelection";
 import CardGrid from "@/components/market/CardGrid";
+import LeaderBoardLeftSideBar from "@/components/market/LeaderBoardLeftSideBar";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#111827]">
+    <div className=" bg-white text-[#111827]">
       {/* NAVBAR */}
       <Navbar />
 
       {/* HERO + TOP SELECTION */}
-      <div className=" mx-auto px-4 mt-4">
+      <div className="">
         <HeroDesign />
-        <div className="mt-8">
+        <div className="mt-2">
           <TopSelection />
         </div>
       </div>
 
       {/* MAIN 3-COLUMN LAYOUT */}
-      <main className="  mt-10 flex gap-6 px-4">
-        {/* LEFT SIDEBAR */}
-        <aside className="w-[20%] hidden lg:block sticky top-24 h-fit self-start">
-          <div className="bg-white rounded-2xl shadow-sm p-4 border border-gray-100">
-            <h4 className="text-xs font-semibold text-gray-500 mb-3">
-              MAIN MENU
-            </h4>
-            <ul className="space-y-2">
-              {[
-                { icon: "🏠", label: "Home", active: true },
-                { icon: "👍", label: "For You" },
-                { icon: "🔍", label: "Explore" },
-                { icon: "💼", label: "Wallet" },
-                { icon: "💸", label: "Earn" },
-              ].map((item) => (
-                <li
-                  key={item.label}
-                  className={`flex items-center gap-3 p-2 rounded-xl cursor-pointer transition-all duration-150 ${
-                    item.active
-                      ? "bg-indigo-50 text-indigo-600"
-                      : "hover:bg-gray-50"
-                  }`}
-                >
-                  <span className="w-8 h-8 rounded-lg bg-white grid place-items-center">
-                    {item.icon}
-                  </span>
-                  <span className="text-sm font-medium">{item.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <main className=" mt-1  flex gap-6 px-4 h-[93vh]">
+      
+        <aside className="w-[20%] hidden lg:block sticky top-0 border-r   border-gray-200 ">
+    <LeaderBoardLeftSideBar/>
 
-          {/* PROFILE SECTION */}
-          <div className="bg-white rounded-2xl shadow-sm p-4 border border-gray-100 mt-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full grid place-items-center text-white font-bold">
-                A
-              </div>
-              <div>
-                <div className="text-sm font-medium">Ajinkya Shinde</div>
-                <div className="text-xs text-gray-400">@ajinkya</div>
-              </div>
-            </div>
-            <div className="mt-3 text-xs text-gray-500">
-              <p>🔥 12-day streak</p>
-              <p>💰 $2,310 total volume</p>
-            </div>
-          </div>
+ 
+       
         </aside>
 
-        {/* CENTER FEED (scrollable) */}
-        <section className="flex-1 min-w-0 h-[calc(100vh-6rem)] overflow-y-auto scrollbar-hide pb-10">
-          {/* Feed Tabs */}
-          <div className="flex items-center justify-around bg-white rounded-2xl shadow-sm border border-gray-100 py-3 mb-5 sticky top-0 z-10">
+
+        <section className="flex-1 min-w-0 h-[calc(100vh-6rem)] overflow-y-auto scrollbar-hide ">
+       
+          <div className="flex items-center justify-around bg-white   border border-gray-300  py-1 mb-5 sticky top-0 z-10">
             {["For You", "Following", "Markets"].map((tab, i) => (
               <button
                 key={tab}
-                className={`text-sm font-medium transition ${
+                className={`text-lg font-medium transition ${
                   i === 0
-                    ? "text-indigo-600 border-b-2 border-indigo-600 pb-1"
+                    ? "text-[#1A7F37] border-b-2 border-[#1A7F37] pb-1"
                     : "text-gray-500 hover:text-indigo-600"
                 }`}
               >
@@ -95,10 +55,10 @@ export default function Home() {
         </section>
 
         {/* RIGHT SIDEBAR */}
-        <aside className="w-[28%] hidden lg:block sticky top-24 h-fit self-start">
-          {/* Suggested Follows */}
-          <div className="bg-white rounded-2xl shadow-sm p-4 border border-gray-100 mb-6">
-            <h4 className="text-sm font-semibold mb-3 text-gray-700">
+        <aside className="w-[28%] hidden lg:block sticky top-0 h-fit self-start">
+
+          <div className="bg-white   p-2 border border-gray-300 mb-6">
+            <h4 className="text-sm  mb-3 text-gray-700">
               Suggested Follows
             </h4>
             <div className="space-y-3">
@@ -112,15 +72,15 @@ export default function Home() {
                   className="flex items-center justify-between hover:bg-gray-50 p-2 rounded-xl transition"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-300 to-pink-300 grid place-items-center text-white font-bold">
-                      👤
+                    <div className="w-10 h-10 rounded-full bg-gray-200 grid place-items-center text-white font-bold">
+                      
                     </div>
                     <div>
                       <div className="text-sm font-medium">{s.name}</div>
                       <div className="text-xs text-gray-400">{s.handle}</div>
                     </div>
                   </div>
-                  <button className="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-md">
+                  <button className="text-xs bg-[#1A7F37] text-white px-5 py-2">
                     Follow
                   </button>
                 </div>
@@ -128,8 +88,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Trending / Friends Trading */}
-          <div className="bg-white rounded-2xl shadow-sm p-4 border border-gray-100">
+          <div className="bg-white p-2 border border-gray-300">
             <h4 className="text-sm font-semibold mb-3 text-gray-700">
               Trending Markets
             </h4>

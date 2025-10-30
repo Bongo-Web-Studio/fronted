@@ -159,7 +159,7 @@ export default function PolyMarketFeedCard({
 
   return (
     <article
-      className={`max-w-[46rem] w-full bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300 ${className}`}
+      className={`max-w-[45.7rem] w-full bg-white  border border-gray-300  overflow-hidden hover:-md transition-all duration-300 ${className}`}
     >
       {/* Header */}
       <div className="flex items-center justify-between p-4">
@@ -167,10 +167,10 @@ export default function PolyMarketFeedCard({
           <img
             src="https://kalshi.com/_next/image?url=https%3A%2F%2Fd1lvyva3zy5u58.cloudfront.net%2Fseries-images-webp%2FKXTRUMPMENTION.webp%3Fsize%3Dsm&w=384&q=80&dpl=dpl_GFFSUTM1kpKMLupa8BRQMgx3q2Mr"
             alt="profile"
-            className="w-14 h-14 rounded-lg object-cover"
+            className="w-16 h-16 object-cover border border-gray-400"
           />
           <div>
-            <h4 className="text-lg font-semibold text-gray-900">{title}</h4>
+            <h4 className="text-2xl font-semibold text-gray-900">{title}</h4>
             <p className="text-xs text-gray-500">
               <span> {volume}</span>
               <span>•</span>
@@ -178,12 +178,15 @@ export default function PolyMarketFeedCard({
             </p>
           </div>
         </div>
-        <FiMoreHorizontal className="text-gray-500 text-lg cursor-pointer hover:text-gray-700" />
+        <div className="w-8 h-8  border border-dashed border-gray-300   flex justify-center items-center">
+        <FiMoreHorizontal size={20} className="text-gray-400  cursor-pointer  hover:text-gray-700 " />
+
+        </div>
       </div>
 
       {/* Body */}
-      <div className="px-4 pb-2 flex ">
-        <h3 className="text-base font-semibold text-gray-900 leading-tight">
+      <div className="px-4 pb-2 flex border-b border-gray-300  ">
+        <h3 className="text-base font-medium text-gray-900 leading-tight">
           News{" "}
           <span className="text-sm text-gray-400 font-normal">
             President Donald Trump is traveling to South Korea for the final stop...
@@ -192,9 +195,9 @@ export default function PolyMarketFeedCard({
       </div>
 
       {/* Chart area */}
-      <div className="w-full h-64 bg-gray-50 overflow-hidden relative">
-        <div className="absolute inset-0 p-3">
-          <div className="w-full h-full bg-white rounded-lg overflow-hidden shadow-inner">
+      <div className="w-full h-64 bg-white overflow-hidden relative">
+        <div className="absolute inset-0 ">
+          <div className="w-full h-full bg-white  overflow-hidden -inner">
             <div className="w-full h-full">
               {/* Show a simple placeholder while chartData is being created client-side */}
               {chartData ? (
@@ -211,17 +214,17 @@ export default function PolyMarketFeedCard({
         {/* Mini-legend (static labels are fine) */}
         <div className="absolute top-3 left-4 flex flex-col gap-2 text-sm">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
+            <span className="w-2 h-2  bg-emerald-500 inline-block" />
             <span className="text-gray-700">Putin</span>
             <span className="ml-2 font-semibold text-gray-900">99%</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-black inline-block" />
+            <span className="w-2 h-2  bg-black inline-block" />
             <span className="text-gray-700">Nvidia</span>
             <span className="ml-2 font-semibold text-gray-900">98%</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-blue-500 inline-block" />
+            <span className="w-2 h-2  bg-blue-500 inline-block" />
             <span className="text-gray-700">Hottest</span>
             <span className="ml-2 font-semibold text-gray-900">98%</span>
           </div>
@@ -229,7 +232,7 @@ export default function PolyMarketFeedCard({
       </div>
 
       {/* Prediction section */}
-      <div className="p-4">
+      <div className="p-4 border-t border-gray-300">
         {candidates.map((c, i) => {
           const pct =
             typeof c.percent === "number"
@@ -243,10 +246,10 @@ export default function PolyMarketFeedCard({
                 <span>{c.name}</span>
                 <span>{typeof pct === "number" ? `${pct}%` : pct}</span>
               </div>
-              <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden mt-1">
+              <div className="w-full h-2 bg-gray-100  overflow-hidden mt-1">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    i % 2 === 0 ? "bg-blue-500" : "bg-red-500"
+                  className={`h-full  transition-all duration-500 ${
+                    i % 2 === 0 ? "bg-green-500" : "bg-red-500"
                   }`}
                   style={{ width: `${pctNumber}%` }}
                 />
@@ -258,13 +261,13 @@ export default function PolyMarketFeedCard({
         <div className="mt-3 flex gap-2">
           <button
             onClick={() => onVote?.(0, "yes")}
-            className="flex-1 py-2 text-sm rounded-lg bg-blue-500 text-white font-medium hover:bg-blue-600 transition"
+            className="flex-1 py-2 text-base  bg-green-500 text-white font-medium hover:bg-green-600 transition"
           >
             Yes
           </button>
           <button
             onClick={() => onVote?.(1, "no")}
-            className="flex-1 py-2 text-sm rounded-lg bg-gray-100 border border-gray-300 text-gray-700 hover:bg-red-500 hover:text-white hover:border-red-500 transition"
+            className="flex-1 py-2 text-base bg-red-300 border border-dashed border-red-500 text-red-500 hover:bg-red-500 hover:text-white hover:border-red-500 transition"
           >
             No
           </button>
@@ -272,11 +275,9 @@ export default function PolyMarketFeedCard({
       </div>
 
       {/* Footer */}
-      <div className="flex justify-between items-center px-4 py-3 border-t text-sm text-gray-500">
+      <div className="flex justify-between items-center px-4 py-3 border-t border-gray-300 text-sm text-gray-500">
         <div className="flex items-center gap-2">
-          <span>💰 {volume}</span>
-          <span>•</span>
-          <span>{frequency}</span>
+     commets
         </div>
 
         <div className="flex items-center gap-4">

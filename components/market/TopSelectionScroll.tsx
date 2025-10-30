@@ -203,16 +203,16 @@ export default function TopSelectionScroll() {
           touchAction: "pan-y", // allow vertical page scroll while enabling horizontal drag
         }}
       >
-        <ul className="flex h-full items-stretch whitespace-nowrap gap-2">
+        <ul className="flex h-full items-stretch whitespace-nowrap gap-2 bg-white">
           {navItems.map((text, i) => (
-            <li key={`${text}-${i}`} className="flex items-stretch border-gray-300 bg-[#F2F5F3] rounded-md">
+            <li key={`${text}-${i}`} className="flex items-stretch border-gray-400 bg-white   border-dashed  border ">
               <button
                 type="button"
-                className="w-full h-full flex items-center px-2 uppercase tracking-widest text-sm font-medium font-sans transition-all duration-200 hover:bg-[#389051]/10 hover:border-b-[2px] hover:border-[#389051]"
+                className="w-full h-full flex items-center px-2 uppercase tracking-widest text-sm  font-sans transition-all text-gray-600 duration-200 hover:bg-[#389051] hover:border-b-[2px] hover:border-[#389051] hover:text-white"
                 aria-label={text.toLowerCase()}
                 style={{ letterSpacing: "0.18em" }}
               >
-                <span className="text-[#1A7F37]">{text}</span>
+                <span className="">{text}</span>
               </button>
             </li>
           ))}

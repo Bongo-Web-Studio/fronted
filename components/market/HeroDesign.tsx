@@ -31,7 +31,7 @@ export default function HeroDesign() {
               platform — where people trade on real-world events and discover
               what the world thinks will happen next.
             </p>
-            <div className="mt-4 flex items-center gap-2 border border-gray-400 rounded-lg w-full h-[2cm] bg-[#F2F5F3] px-4 hover:border-black transition-all duration-300">
+            <div className="mt-4 flex items-center gap-2 border  border-gray-300 w-full h-[2cm] hover:bg-[#F2F5F3] px-4 hover:border-black transition-all duration-300">
               <FiSearch className="w-6 h-6 text-gray-700" />
               <input
                 type="text"
